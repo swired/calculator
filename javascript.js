@@ -34,3 +34,28 @@ function operate(operator,a,b){
         return undefined;
 }
 }
+
+const nums = document.querySelectorAll(".num")
+nums.forEach(num => {
+    num.addEventListener("click",() =>{ 
+        // update 'a' with number input and show onscreen
+        a = num.textContent; 
+        const display = document.querySelector(".display");
+        display.textContent = a;    
+    })
+})
+
+const operator = document.querySelectorAll(".op")
+operator.forEach(op => {
+    op.addEventListener("click", () =>{
+        if (b === null){
+            b = a
+            operator = op.textContent
+        }
+        
+        else{
+            b = operate(b,a)
+            operator = op.textContent
+        }
+    })
+})
