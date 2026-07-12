@@ -40,13 +40,23 @@ function display (a){
     display.textContent = a;  
 }
 
+function clear(){
+    a = ""
+    b = ""
+    operator = ""
+    display("")
+}
+
+function divisionPorCero(){
+    return (Number(b) === 0 && operator === "/")
+}
+
 const nums = document.querySelectorAll(".num")
 nums.forEach(num => {
     num.addEventListener("click",() =>{ 
         // update 'a' or 'b' variable with number input and show onscreen
         if (operator === "="){
-            a = ""
-            operator = ""
+            clear()
         }
         if (operator == ""){
             a += num.textContent 
@@ -66,11 +76,16 @@ operatorButtons.forEach(op => {
         if (a !== "" && b === ""){
             operator = op.textContent
         }
-        else if (a !== "" && b !== ""){
+        else if (a !== "" && b !== "" && !divisionPorCero()){
             a = operate(operator,a,b)
             b = ""
             operator = op.textContent
             display(a)
+        }
+
+        else if (a !== "" && b !== "" && divisionPorCero()){
+            clear()
+            display("no se puede dividir por cero")
         }
         
     })
@@ -78,19 +93,20 @@ operatorButtons.forEach(op => {
 
 const equalOperator = document.querySelector(".equal")
 equalOperator.addEventListener("click",() => {
-    if (a !== "" && b !== "" && operator !== ""){
+    if (a !== "" && b !== "" && operator !== "" && !divisionPorCero()){
         a = operate(operator,a,b)
         b = ""
         operator = "="
         display(a)
     }
+    else if(divisionPorCero()){
+        clear()
+        display("no se puede dividir por cero")
+    }
 })
 
 const clearButton = document.querySelector(".clear")
 clearButton.addEventListener("click", () => {
-    a = ""
-    b = ""
-    operator = ""
-    display(a);
+    clear()
 })
 
