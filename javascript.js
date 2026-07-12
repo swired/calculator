@@ -86,4 +86,11 @@ equalOperator.addEventListener("click",() => {
     }
 })
 
+const clearButton = document.querySelector(".clear")
+clearButton.addEventListener("click", () => {
+    a = ""
+    b = ""
+    operator = ""
+    display(a);
+})
 
