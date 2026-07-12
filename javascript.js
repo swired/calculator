@@ -13,7 +13,7 @@ function mul (a,b){
 }
 
 function div (a,b){
-    return Number(a) / Number(b);
+    return Math.round(Number(a) / Number(b));
 }
 
 function operate(operator,a,b){
