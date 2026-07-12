@@ -44,7 +44,7 @@ const nums = document.querySelectorAll(".num")
 nums.forEach(num => {
     num.addEventListener("click",() =>{ 
         // update 'a' or 'b' variable with number input and show onscreen
-        if (operator == ""){
+        if (operator == "" || operator === "="){
             a += num.textContent 
             display(a)
         }
@@ -70,6 +70,15 @@ operatorButtons.forEach(op => {
         }
         
     })
+})
+
+const equalOperator = document.querySelector(".equal")
+equalOperator.addEventListener("click",() => {
+    if (a !== "" && b !== "" && operator !== ""){
+        a = operate(operator,a,b)
+        b = ""
+        display(a)
+    }
 })
 
 
